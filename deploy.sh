@@ -15,4 +15,12 @@ fi
 
 # The uploaded archive is the source of truth; extract it without changing its contents.
 unzip -o "$ARCHIVE" -d .
+
+if [[ ! -f "public/_worker.js" ]]; then
+  echo "Expected public/_worker.js was not found in the archive." >&2
+  exit 1
+fi
+
+# Keep the original site files intact; stage a copy as the Worker entrypoint.
+cp public/_worker.js ./worker.js
 npx wrangler deploy
