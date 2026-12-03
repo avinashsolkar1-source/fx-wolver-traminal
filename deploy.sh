@@ -23,4 +23,9 @@ fi
 
 # Keep the original site files intact; stage a copy as the Worker entrypoint.
 cp public/_worker.js ./worker.js
+
+# Wrangler must not publish the Pages-specific _worker.js file as a public asset.
+# The executable Worker is deployed from ./worker.js via wrangler.toml.
+printf '%s\n' '_worker.js' > public/.assetsignore
+
 npx wrangler deploy
