@@ -32,7 +32,7 @@ done
 cp public/_worker.js ./worker.js
 
 # Wrangler must not publish the Pages-specific _worker.js file as a public asset.
-printf '%s\\n' '_worker.js' > public/.assetsignore
+printf '%s\n' '_worker.js' > public/.assetsignore
 
 # Validate syntax and run the project's Worker API regression tests before deployment.
 node --check ./worker.js
