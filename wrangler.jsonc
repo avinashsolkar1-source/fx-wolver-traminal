@@ -5,7 +5,7 @@
   "compatibility_date": "2026-12-08",
   "workers_dev": true,
   "build": {
-    "command": "unzip -oq \"FXWOLVER_Full_Project_FINAL (1).zip\" -d . && cp -R overrides/public/. public/ && for f in public/terminal/index.html public/terminal-full/index.html public/journal/index.html public/backtest/app.html; do if [ -f \"$f\" ]; then sed -i 's#</head>#<script src=\"/session-monitor.js\" defer></script></head>#i' \"$f\"; fi; done && printf '_worker.js\\n' > public/.assetsignore"
+    "command": "unzip -oq \"FXWOLVER_Full_Project_FINAL (1).zip\" -d . && cp -R overrides/public/. public/ && sed -i \"s#http('/auth/v1/signup',#http('/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+'/auth/'),#\" public/gate9.js && sed -i \"s#http('/auth/v1/recover',#http('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+'/auth/'),#\" public/gate9.js && for f in public/terminal/index.html public/terminal-full/index.html public/journal/index.html public/backtest/app.html; do if [ -f \"$f\" ]; then sed -i 's#</head>#<script src=\"/session-monitor.js\" defer></script></head>#i' \"$f\"; fi; done && printf '_worker.js\\n' > public/.assetsignore"
   },
   "assets": {
     "directory": "./public",
