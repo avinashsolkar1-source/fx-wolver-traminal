@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fx-wolver-terminal",
+  "name": "fx-wolver-traminal",
   "main": "./public/_worker.js",
   "compatibility_date": "2026-12-08",
   "workers_dev": true,
   "build": {
-    "command": "unzip -oq \"FXWOLVER_Full_Project_FINAL (1).zip\" -d ."
+    "command": "unzip -oq \"FXWOLVER_Full_Project_FINAL (1).zip\" -d . && printf '_worker.js\\n' > public/.assetsignore"
   },
   "assets": {
     "directory": "./public",
