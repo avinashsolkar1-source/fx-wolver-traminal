@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FX WOLVER · Reset password</title><script src="/config.js"></script>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#050a14;color:#eaf0fa}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(800px 500px at 50% 0,#13284d,#050a14 70%)}main{width:min(440px,100%);padding:28px;background:#0b1423;border:1px solid #243752;border-radius:16px}h1{font-size:24px;margin:0 0 8px}p{color:#9aabc4;line-height:1.5}label{display:block;margin:18px 0 7px;color:#c8d5e8}input{width:100%;padding:13px;border-radius:9px;border:1px solid #344967;background:#07101e;color:#fff;font-size:16px}button{width:100%;padding:13px;margin-top:20px;border:0;border-radius:9px;background:#2670e8;color:white;font-weight:700;font-size:16px;cursor:pointer}button:disabled{opacity:.55}#status{white-space:pre-wrap;font-size:14px}a{color:#8bb7ff}
+</style></head><body><main><h1>Create a new password</h1><p>Verify your recovery link, then choose a new password for your FX WOLVER account.</p>
+<div id="form" hidden><label for="pw">New password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><label for="pw2">Confirm new password</label><input id="pw2" type="password" minlength="8" autocomplete="new-password" placeholder="Re-enter password"><button id="save">Update password</button></div>
+<p id="status">Checking your secure reset link…</p><p><a href="/terminal/">Back to terminal</a></p></main>
+<script>
+(function(){
+var C=window.FXW_CONFIG||{},U=String(C.SUPABASE_URL||'').replace(/\\/+$/,''),K=String(C.SUPABASE_ANON_KEY||''),ref=U.replace(/^https?:\\/\\//,'').split('.')[0],storeKey='sb-'+ref+'-auth-token',session=null;
+var status=document.getElementById('status'),form=document.getElementById('form'),save=document.getElementById('save');
+function say(s){status.textContent=s}
+function fail(e){say((e&&e.message)||String(e)||'This reset link is invalid or expired. Request a new password reset email.')}
+async function json(url,opts){var r=await fetch(url,opts),d=await r.json().catch(function(){return {}});if(!r.ok)throw new Error(d.msg||d.message||d.error_description||d.error||('Request failed ('+r.status+')'));return d}
+function headers(token){return {apikey:K,Authorization:'Bearer '+token,'Content-Type':'application/json'}}
+async function init(){
+try{
+if(!U||!K)throw new Error('Auth configuration is missing.');
+var q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,''));
+var err=q.get('error_description')||h.get('error_description');if(err)throw new Error(decodeURIComponent(err.replace(/\\+/g,' ')));
+var tokenHash=q.get('token_hash'),type=q.get('type')||h.get('type'),code=q.get('code'),access=h.get('access_token'),refresh=h.get('refresh_token');
+if(tokenHash){if(type!=='recovery')throw new Error('This is not a password recovery link. Request a new reset email.');session=await json(U+'/auth/v1/verify',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({token_hash:tokenHash,type:'recovery'})});}
+else if(access&&refresh&&type==='recovery'){session={access_token:access,refresh_token:refresh,token_type:h.get('token_type')||'bearer',expires_in:Number(h.get('expires_in')||3600),user:null};}
+else if(code){
+var verifier=localStorage.getItem(storeKey+'-code-verifier');if(!verifier)throw new Error('The reset link was opened in a different browser or its verification session expired. Open the latest email link in the same browser where you requested it.');
+session=await json(U+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({auth_code:code,code_verifier:verifier})});
+}else throw new Error('Reset link is missing or expired. Request a fresh password reset email.');
+if(!session.access_token)throw new Error('Could not verify this reset link. Request a new one.');
+localStorage.setItem(storeKey,JSON.stringify(session));form.hidden=false;say('Link verified. Enter your new password below.');
+}catch(e){fail(e)}
+}
+save.addEventListener('click',async function(){
+var a=document.getElementById('pw').value,b=document.getElementById('pw2').value;
+if(a.length<8){say('Use at least 8 characters for your password.');return}
+if(a!==b){say('The passwords do not match.');return}
+save.disabled=true;say('Updating your password…');
+try{var updated=await json(U+'/auth/v1/user',{method:'PUT',headers:headers(session.access_token),body:JSON.stringify({password:a})});if(updated)session.user=updated;localStorage.setItem(storeKey,JSON.stringify(session));say('Password updated successfully. Redirecting to login…');form.hidden=true;setTimeout(function(){location.href='/terminal/';},1200)}
+catch(e){fail(e);save.disabled=false}
+});
+init();
+})();
+</script></body></html>
