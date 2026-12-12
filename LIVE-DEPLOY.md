@@ -8,19 +8,21 @@ Connect this repository (`avinashsolkar1-source/fx-wolver-traminal`) to Cloudfla
 A GitHub push triggers a Cloudflare deployment only if this repository is connected in Cloudflare Workers Builds. This repository does not contain Cloudflare credentials.
 
 ## Supabase project
-The website is configured to use the existing **FX WOLVER Journal** Supabase project:
-- Project ref: `msqhlehnzifgirzdpnvq`
-- Project URL: `https://msqhlehnzifgirzdpnvq.supabase.co`
+The website is configured to use the new **FX WOLVER Journal** Supabase project:
+- Project ref: `fcrecppoehnllmprnoxu`
+- Project URL: `https://fcrecppoehnllmprnoxu.supabase.co`
 - Browser config: `overrides/public/config.js`
 - Only the publishable key belongs in browser code. Never put a service-role or secret key in frontend files.
 
+The new project was initialized from the existing FX WOLVER Terminal application schema: public tables, row-level security policies, database functions, triggers, indexes, and the starter plan/settings rows. No existing user accounts or trading records were copied.
+
 ## Supabase Auth URL configuration
-After the first Cloudflare deployment, copy the exact `workers.dev` URL shown by Cloudflare. In the FX WOLVER Journal Supabase Dashboard → Authentication → URL Configuration:
-- Set Site URL to that exact HTTPS origin.
-- Add the exact callback URL `https://YOUR-WORKER-URL/auth/` to Redirect URLs.
+In the new FX WOLVER Journal Supabase Dashboard → Authentication → URL Configuration:
+- Set Site URL to `https://fx-wolver-journal.fxwolver.workers.dev`.
+- Add `https://fx-wolver-journal.fxwolver.workers.dev/auth/` to Redirect URLs.
 - Keep email confirmation enabled.
 
 The frontend uses email/password Supabase Auth. Google sign-in is not enabled until OAuth credentials are configured.
 
 ## Safety
-The FX WOLVER Journal database already contains the journal application tables and auth profile triggers. Do not point this website at the separate FX WOLVER Terminal Supabase project, and do not place service-role credentials in the repository.
+Do not point this website at the separate FX WOLVER Terminal Supabase project, and do not place service-role credentials in the repository.
