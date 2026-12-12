@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fx-wolver-traminal",
+  "name": "fx-wolver-journal",
   "main": "./public/_worker.js",
   "compatibility_date": "2026-12-08",
   "workers_dev": true,
