@@ -3,7 +3,7 @@
 This repository is the single source for the FX WOLVER website. The Worker build uses the checked-in source ZIP and overlays the live Supabase connection from `overrides/public/`.
 
 ## Cloudflare Workers Builds
-Connect this repository (`avinashsolkar1-source/fx-wolver-traminal`) to Cloudflare Workers Builds and select branch `main`. Wrangler reads `wrangler.jsonc`; the build command extracts the source archive, applies the Supabase overlays, and publishes the Worker with static assets. The Worker name is `fx-wolver-traminal` and `workers_dev` is enabled.
+Connect this repository (`avinashsolkar1-source/fx-wolver-traminal`) to Cloudflare Workers Builds and select branch `main`. Wrangler reads `wrangler.jsonc`; the build command extracts the source archive, applies the Supabase overlays, and publishes the Worker with static assets. The Worker name is `fx-wolver-journal` (matching the existing `fx-wolver-journal.fxwolver.workers.dev` hostname). and `workers_dev` is enabled.
 
 A GitHub push triggers a Cloudflare deployment only if this repository is connected in Cloudflare Workers Builds. This repository does not contain Cloudflare credentials.
 
